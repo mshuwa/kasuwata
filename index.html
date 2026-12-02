@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f68b1e">
-<title>Kasuwata | Shago Online</title>
+<title>Kasuwata | Online Store / Shagon Online</title>
 <style>
 :root{--orange:#f68b1e;--ink:#202124;--muted:#687078;--bg:#f5f6f7;--white:#fff;--green:#16834a}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -23,46 +23,46 @@ h2{font-size:20px;margin:22px 0 12px}.categories{display:flex;gap:9px;overflow:a
 </head>
 <body>
 <header>
- <div class="top"><div><div class="logo">🛍️ Kasuwata</div><div class="tag">Shop Smart. Shop Easy. — Duk faɗin Najeriya</div></div><div><strong>🇳🇬 Najeriya</strong></div></div>
- <div class="search"><input id="search" placeholder="Nemo kaya..." oninput="renderProducts()"><button onclick="renderProducts()">Nema</button></div>
+ <div class="top"><div><div class="logo">🛍️ Kasuwata</div><div class="tag">Shop Smart. Shop Easy. — Across Nigeria / Duk faɗin Najeriya</div></div><div><strong>🇳🇬 Najeriya</strong></div></div>
+ <div class="search"><input id="search" placeholder="Search products / Nemi kaya..." oninput="renderProducts()"><button onclick="renderProducts()">Search / Nema</button></div>
 </header>
 <nav>
- <button onclick="show('shop')">Shago</button><button onclick="show('cart')">Kwando 🛒 (<span id="cartCount">0</span>)</button><button onclick="show('checkout')">Yi oda</button><button onclick="show('admin')">Admin</button>
+ <button onclick="show('shop')">Shop / Shago</button><button onclick="show('cart')">Cart / Kwando 🛒 (<span id="cartCount">0</span>)</button><button onclick="show('checkout')">Checkout / Yi oda</button><button onclick="show('admin')">Admin / Mai kula</button>
 </nav>
 <main>
 <section id="shop">
- <div class="hero"><h1>Barka da zuwa Kasuwata!</h1><p>Zaɓi kayan da kake so daga shagonmu. Muna karɓar oda daga dukkan jihohin Najeriya.</p><button class="btn orange" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">Duba kaya</button></div>
- <h2>Rukunin kaya</h2>
- <div class="categories"><button class="cat" onclick="setCategory('Duka')">Duka</button><button class="cat" onclick="setCategory('Wayoyi')">📱 Wayoyi</button><button class="cat" onclick="setCategory('Kwamfuta')">💻 Kwamfuta</button><button class="cat" onclick="setCategory('Fashion')">👗 Fashion</button><button class="cat" onclick="setCategory('Gida')">🏠 Kayan gida</button><button class="cat" onclick="setCategory('Kwalliya')">💄 Kwalliya</button><button class="cat" onclick="setCategory('Takalma')">👟 Takalma</button></div>
- <h2 id="productsTitle">Kayayyaki</h2><div id="products" class="products"></div>
- <p class="muted">Kayayyakin misali ne kawai. Admin zai saka ainihin kaya da farashinsu.</p>
+ <div class="hero"><h1>Welcome to Kasuwata! / Barka da zuwa Kasuwata!</h1><p>Choose what you like from our store. We deliver across Nigeria. / Zaɓi kayan da kake so. Muna kai kaya duk faɗin Najeriya.</p><button class="btn orange" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">Shop Now / Duba kaya</button></div>
+ <h2>Categories / Category / Rukunin kaya</h2>
+ <div class="categories"><button class="cat" onclick="setCategory('Duka')">All / Duka</button><button class="cat" onclick="setCategory('Wayoyi')">📱 Wayoyi</button><button class="cat" onclick="setCategory('Kwamfuta')">💻 Kwamfuta</button><button class="cat" onclick="setCategory('Fashion')">👗 Fashion</button><button class="cat" onclick="setCategory('Gida')">🏠 Kayan gida</button><button class="cat" onclick="setCategory('Kwalliya')">💄 Kwalliya</button><button class="cat" onclick="setCategory('Takalma')">👟 Takalma</button></div>
+ <h2 id="productsTitle">Products / Kayayyaki</h2><div id="products" class="products"></div>
+ <p class="muted">Sample products only. Admin will add real products and prices. / Kayayyakin misali ne; admin zai saka ainihin kaya da farashinsu.</p>
 </section>
-<section id="cart" class="hidden"><h2>Kwandon sayayya</h2><div class="panel" id="cartItems"></div><button class="btn orange" onclick="show('checkout')">Ci gaba zuwa oda</button></section>
+<section id="cart" class="hidden"><h2>Shopping Cart / Kwandon sayayya</h2><div class="panel" id="cartItems"></div><button class="btn orange" onclick="show('checkout')">Proceed to Checkout / Ci gaba da oda</button></section>
 <section id="checkout" class="hidden">
- <h2>Cika bayanan oda</h2>
- <div class="notice"><b>Yadda biyan kuɗi yake:</b> Za a tabbatar da kuɗin delivery bayan an karɓi odarka. Za ka biya kuɗin delivery kafin a aika kaya. Kuɗin kayan za ka biya idan sun iso wurinka. Kada ka tura kuɗi zuwa asusun da ba a tabbatar maka da shi ta Kasuwata ba.</div>
+ <h2>Checkout Details / Cika bayanan oda</h2>
+ <div class="notice"><b>Payment Process / Yadda biyan kuɗi yake:</b> The delivery fee will be confirmed after your order. Pay the delivery fee before dispatch; pay for the products when they arrive. Only pay into an account confirmed by Kasuwata. / Za a tabbatar da kuɗin delivery bayan oda. Za ka biya delivery kafin aika kaya, sannan ka biya kayan idan sun iso. Biya ne kawai zuwa asusun da Kasuwata ta tabbatar.</div>
  <div class="panel">
- <div class="row"><div><label>Sunanka *</label><input id="customer" placeholder="Cikakken suna"></div><div><label>Lambar waya *</label><input id="phone" type="tel" placeholder="080..."></div></div>
- <div class="row"><div><label>Jiha *</label><select id="state"><option value="">Zaɓi jiha</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></div><div><label>Birni / Ƙaramar hukuma *</label><input id="city" placeholder="Birni ko LGA"></div></div>
- <label>Cikakken adireshin karɓar kaya *</label><textarea id="address" placeholder="Lamba, titi, unguwa da wurin da za a same ka"></textarea>
- <label>Ƙarin bayani (ba dole ba)</label><textarea id="note" placeholder="Misali: kusa da..."></textarea>
- <h3>Abubuwan da ka zaɓa</h3><div id="checkoutSummary"></div>
- <button class="btn orange" style="width:100%;margin-top:14px" onclick="placeOrder()">Aika oda ta WhatsApp</button>
- <p class="muted">Aika odarka ba yana nufin an biya ba. Kasuwata zai tuntube ka don tabbatar da kuɗin delivery da bayanan biyan kuɗi.</p>
+ <div class="row"><div><label>Full Name / Sunanka *</label><input id="customer" placeholder="Cikakken suna"></div><div><label>Phone Number / Lambar waya *</label><input id="phone" type="tel" placeholder="080..."></div></div>
+ <div class="row"><div><label>Jiha *</label><select id="state"><option value="">Select State / Zaɓi jiha</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></div><div><label>City / LGA *</label><input id="city" placeholder="Birni ko LGA"></div></div>
+ <label>Delivery Address / Cikakken adireshin *</label><textarea id="address" placeholder="Lamba, titi, unguwa da wurin da za a same ka"></textarea>
+ <label>Additional Notes (optional) / Ƙarin bayani (ba dole ba)</label><textarea id="note" placeholder="Misali: kusa da..."></textarea>
+ <h3>Your Items / Kayayyakin da ka zaɓa</h3><div id="checkoutSummary"></div>
+ <button class="btn orange" style="width:100%;margin-top:14px" onclick="placeOrder()">Place Order via WhatsApp / Aika oda ta WhatsApp</button>
+ <p class="muted">Submitting an order does not mean payment is complete. Kasuwata will contact you to confirm the delivery fee and payment details. / Aika oda ba yana nufin an biya ba. Kasuwata zai tuntube ka don tabbatar da delivery da biyan kuɗi.</p>
  </div>
 </section>
 <section id="admin" class="hidden">
- <h2>Admin — Sarrafa kaya</h2>
+ <h2>Admin — Manage Products / Admin — Sarrafa kaya</h2>
  <div class="notice"><b>Gwaji ne kawai:</b> wannan shafin GitHub Pages ba shi da amintaccen admin login ko database. Kayayyakin da ka saka a wannan wayar kawai za su bayyana a wannan browser. Kada ka saka bayanan sirri ko na banki a nan. Za mu haɗa backend mai tsaro kafin amfani da shi a kasuwanci.</div>
- <div class="panel"><h3>Ƙara sabon kaya (gwaji)</h3>
- <label>Sunan kaya</label><input id="pname" placeholder="Misali: Samsung A15">
- <div class="row"><div><label>Farashi (₦)</label><input id="pprice" type="number" min="1" placeholder="50000"></div><div><label>Rukuni</label><select id="pcat"><option>Wayoyi</option><option>K kwamfuta</option><option>Fashion</option><option>Gida</option><option>Kwalliya</option><option>Takalma</option><option>Sauran kaya</option></select></div></div>
- <label>Hoton kaya (URL, idan akwai)</label><input id="pimage" placeholder="https://...">
- <button class="btn orange" style="margin-top:12px" onclick="addProduct()">Ƙara kaya</button></div>
- <div class="panel"><h3>Kayayyakin da ke shago</h3><div id="adminProducts"></div></div>
+ <div class="panel"><h3>Add Product (Demo) / Ƙara sabon kaya (gwaji)</h3>
+ <label>Product Name / Sunan kaya</label><input id="pname" placeholder="Misali: Samsung A15">
+ <div class="row"><div><label>Price (₦) / Farashi (₦)</label><input id="pprice" type="number" min="1" placeholder="50000"></div><div><label>Category / Rukuni</label><select id="pcat"><option>Wayoyi</option><option>K kwamfuta</option><option>Fashion</option><option>Gida</option><option>Kwalliya</option><option>Takalma</option><option>Sauran kaya</option></select></div></div>
+ <label>Product Image URL (optional) / Hoton kaya (URL, idan akwai)</label><input id="pimage" placeholder="https://...">
+ <button class="btn orange" style="margin-top:12px" onclick="addProduct()">Add Product / Ƙara kaya</button></div>
+ <div class="panel"><h3>Store Products / Kayayyakin shago</h3><div id="adminProducts"></div></div>
 </section>
 </main>
-<footer>© Kasuwata — Shagonka na online a Najeriya<br>WhatsApp: +234 904 263 8854</footer>
+<footer>© Kasuwata — Your Online Store in Nigeria / Shagonka na online a Najeriya<br>WhatsApp: +234 904 263 8854</footer>
 <script>
 const WA='2349042638854';
 let products=[
@@ -82,8 +82,8 @@ function updateCount(){document.getElementById('cartCount').textContent=Object.v
 function renderCart(){let items=Object.entries(cart).filter(([id,q])=>q>0);let el=document.getElementById('cartItems');if(!items.length){el.innerHTML='Kwandonka babu kaya tukuna.';return}let total=0;el.innerHTML=items.map(([id,q])=>{let p=products.find(x=>x.id==id);if(!p)return '';total+=p.price*q;return `<div class="line"><div><b>${escapeHtml(p.name)}</b><br><span class="muted">${naira(p.price)} × ${q}</span></div><div><b>${naira(p.price*q)}</b><br><button onclick="changeQty(${id},-1)">−</button> <button onclick="changeQty(${id},1)">+</button> <button onclick="changeQty(${id},0)">Cire</button></div></div>`}).join('')+`<p class="total">Jimilla: ${naira(total)}</p>`}
 function changeQty(id,n){if(n===0)delete cart[id];else cart[id]=Math.max(0,(cart[id]||0)+n);if(!cart[id])delete cart[id];updateCount();renderCart()}
 function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>{let p=products.find(x=>x.id==id);return s+(p?p.price*q:0)},0)}
-function renderSummary(){let items=Object.entries(cart).filter(([id,q])=>q>0);document.getElementById('checkoutSummary').innerHTML=items.length?items.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="line"><span>${escapeHtml(p.name)} × ${q}</span><b>${naira(p.price*q)}</b></div>`}).join('')+`<p class="total">Jimillar kayan: ${naira(cartTotal())}</p><p class="muted">Kuɗin delivery: za a tabbatar bayan karɓar oda.</p>`:'Kwandonka babu kaya. Koma shago ka zaɓi kaya.'}
-function placeOrder(){if(!Object.keys(cart).length){alert('Da farko saka kaya a kwando.');show('shop');return}let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),state=document.getElementById('state').value,city=document.getElementById('city').value.trim(),address=document.getElementById('address').value.trim(),note=document.getElementById('note').value.trim();if(!name||!phone||!state||!city||!address){alert('Da fatan cika dukkan wuraren da aka sa alamar *.');return}let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `- ${p.name} × ${q} = ${naira(p.price*q)}`}).join('\n');let msg=`SABON ODA - KASUWATA\n\nSuna: ${name}\nWaya: ${phone}\nJiha: ${state}\nBirni/LGA: ${city}\nAdireshi: ${address}\nƘarin bayani: ${note||'Babu'}\n\nKAYAYYAKI:\n${lines}\n\nJimillar kayan: ${naira(cartTotal())}\nKuɗin delivery: A tabbatar da shi kafin a biya.\n\nNa fahimci cewa zan biya delivery kafin a aika kaya, sannan in biya kuɗin kayan idan sun iso.`;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')}
+function renderSummary(){let items=Object.entries(cart).filter(([id,q])=>q>0);document.getElementById('checkoutSummary').innerHTML=items.length?items.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="line"><span>${escapeHtml(p.name)} × ${q}</span><b>${naira(p.price*q)}</b></div>`}).join('')+`<p class="total">Products Total / Jimillar kaya: ${naira(cartTotal())}</p><p class="muted">Delivery fee: confirmed after order / Kuɗin delivery: za a tabbatar bayan oda.</p>`:'Kwandonka babu kaya. Koma shago ka zaɓi kaya.'}
+function placeOrder(){if(!Object.keys(cart).length){alert('Da farko saka kaya a kwando.');show('shop');return}let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),state=document.getElementById('state').value,city=document.getElementById('city').value.trim(),address=document.getElementById('address').value.trim(),note=document.getElementById('note').value.trim();if(!name||!phone||!state||!city||!address){alert('Da fatan cika dukkan wuraren da aka sa alamar *.');return}let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `- ${p.name} × ${q} = ${naira(p.price*q)}`}).join('\n');let msg=`SABON ODA - KASUWATA\n\nSuna: ${name}\nWaya: ${phone}\nJiha: ${state}\nBirni/LGA: ${city}\nAdireshi: ${address}\nƘarin bayani: ${note||'Babu'}\n\nKAYAYYAKI:\n${lines}\n\nProducts Total / Jimillar kaya: ${naira(cartTotal())}\nKuɗin delivery: A tabbatar da shi kafin a biya.\n\nNa fahimci cewa zan biya delivery kafin a aika kaya, sannan in biya kuɗin kayan idan sun iso.`;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')}
 function addProduct(){let name=document.getElementById('pname').value.trim(),price=Number(document.getElementById('pprice').value),cat=document.getElementById('pcat').value,image=document.getElementById('pimage').value.trim();if(!name||price<=0){alert('Shigar da sunan kaya da farashi mai kyau.');return}products.push({id:Date.now(),name,price,cat,image});renderProducts();renderAdmin();document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pimage').value='';alert('An ƙara kaya a wannan browser na gwaji.')}
 function renderAdmin(){document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="line"><span>${escapeHtml(p.name)} — ${naira(p.price)}</span><button onclick="deleteProduct(${p.id})">Cire</button></div>`).join('')}
 function deleteProduct(id){products=products.filter(p=>p.id!==id);delete cart[id];updateCount();renderProducts();renderAdmin()}
