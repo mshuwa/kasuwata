@@ -1,63 +1,93 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ha">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kasuwata - Online Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f68b1e">
+<title>Kasuwata | Shago Online</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
-header{background:#f68b1e;color:white;padding:18px}
-.logo{font-size:28px;font-weight:bold}
-.search{display:flex;margin-top:15px}
-.search input{flex:1;padding:13px;border:0;border-radius:5px 0 0 5px}
-.search button{background:#222;color:white;border:0;padding:12px}
-nav{display:flex;justify-content:space-around;background:white;padding:15px}
-nav a{text-decoration:none;color:#333;font-size:13px}
-.hero{background:#222;color:white;margin:15px;padding:25px;border-radius:12px}
-.hero h1{font-size:27px}
-.hero button{background:#f68b1e;color:white;padding:12px;border:0;border-radius:6px}
-h2{margin:18px 14px}
-.categories{display:flex;overflow:auto;gap:10px;padding:12px}
-.cat{background:white;padding:18px;border-radius:8px;min-width:110px;text-align:center}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.product{background:white;border-radius:10px;overflow:hidden;padding-bottom:12px}
-.product img{width:100%;height:140px;object-fit:cover}
-.product h3{font-size:14px;margin:10px}
-.price{color:#f68b1e;font-weight:bold;margin:10px}
-.product button{background:#f68b1e;color:white;border:0;padding:10px;margin:10px;width:85%;border-radius:5px}
-footer{background:#222;color:white;text-align:center;padding:25px}
+:root{--orange:#f68b1e;--ink:#202124;--muted:#687078;--bg:#f5f6f7;--white:#fff;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--orange);color:#fff;padding:16px max(16px,calc((100% - 1050px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:25px;font-weight:800}.tag{font-size:13px;margin-top:4px}
+.search{display:flex;gap:6px;margin-top:14px}.search input{flex:1;min-width:0;padding:12px;border:0;border-radius:8px}.search button,.btn{border:0;border-radius:8px;padding:11px 14px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;padding:10px;position:sticky;top:0;z-index:3;box-shadow:0 2px 8px #0000000c}
+nav button{border:0;background:transparent;padding:9px 12px;font-weight:700;color:#333;cursor:pointer}
+main{max-width:1050px;margin:auto;padding:16px}.hero{background:#242424;color:white;padding:25px;border-radius:14px;margin:4px 0 18px}.hero h1{margin:0 0 8px;font-size:27px}.hero p{line-height:1.5;margin:0 0 15px}.orange{background:var(--orange);color:white}
+h2{font-size:20px;margin:22px 0 12px}.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 10px}.cat{background:white;border:1px solid #eee;border-radius:10px;padding:12px 16px;white-space:nowrap;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:white;border-radius:12px;overflow:hidden;border:1px solid #eee}.photo{height:145px;background:#eee;display:grid;place-items:center;font-size:42px}.photo img{width:100%;height:100%;object-fit:cover}.product-info{padding:11px}.product h3{font-size:15px;margin:0 0 8px}.price{font-weight:800;color:#d8750d;margin:0 0 10px}.product button{width:100%;background:var(--orange);color:white;border:0;border-radius:7px;padding:10px;font-weight:700}
+.panel{background:#fff;border:1px solid #e7e7e7;border-radius:12px;padding:15px;margin:14px 0}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d5d8dc;border-radius:8px;font:inherit;background:white}textarea{min-height:75px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.total{font-size:18px;font-weight:800}.notice{background:#fff5e9;border:1px solid #ffd9ae;padding:12px;border-radius:9px;line-height:1.5;font-size:14px}.green{background:#eaf7ef;border:1px solid #bde6ca;padding:12px;border-radius:9px;line-height:1.5;font-size:14px}
+.hidden{display:none!important}footer{text-align:center;padding:24px;background:#222;color:white;margin-top:28px;font-size:13px}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:175px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🛍️ Kasuwata</div>
-<p>Shop Smart. Shop Easy.</p>
-<div class="search">
-<input id="search" placeholder="Search products...">
-<button onclick="searchProducts()">Search</button>
-</div>
+ <div class="top"><div><div class="logo">🛍️ Kasuwata</div><div class="tag">Shop Smart. Shop Easy. — Duk faɗin Najeriya</div></div><div><strong>🇳🇬 Najeriya</strong></div></div>
+ <div class="search"><input id="search" placeholder="Nemo kaya..." oninput="renderProducts()"><button onclick="renderProducts()">Nema</button></div>
 </header>
 <nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products</a>
-<a href="#cart">Cart 🛒</a>
+ <button onclick="show('shop')">Shago</button><button onclick="show('cart')">Kwando 🛒 (<span id="cartCount">0</span>)</button><button onclick="show('checkout')">Yi oda</button><button onclick="show('admin')">Admin</button>
 </nav>
-<div class="hero">
-<h1>Welcome to Kasuwata!</h1>
-<p>Discover amazing products from trusted Nigerian sellers.</p>
-<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
-</div>
-<h2 id="categories">Shop by Category</h2>
-<div class="categories">
-<div class="cat">📱<br>Phones</div>
-<div class="cat">💻<br>Computers</div>
-<div class="cat">👗<br>Fashion</div>
-<div class="cat">🏠<br>Home</div>
-<div class="cat">💄<br>Beauty</div>
-<div class="cat">👟<br>Shoes</div>
-</div>
+<main>
+<section id="shop">
+ <div class="hero"><h1>Barka da zuwa Kasuwata!</h1><p>Zaɓi kayan da kake so daga shagonmu. Muna karɓar oda daga dukkan jihohin Najeriya.</p><button class="btn orange" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">Duba kaya</button></div>
+ <h2>Rukunin kaya</h2>
+ <div class="categories"><button class="cat" onclick="setCategory('Duka')">Duka</button><button class="cat" onclick="setCategory('Wayoyi')">📱 Wayoyi</button><button class="cat" onclick="setCategory('Kwamfuta')">💻 Kwamfuta</button><button class="cat" onclick="setCategory('Fashion')">👗 Fashion</button><button class="cat" onclick="setCategory('Gida')">🏠 Kayan gida</button><button class="cat" onclick="setCategory('Kwalliya')">💄 Kwalliya</button><button class="cat" onclick="setCategory('Takalma')">👟 Takalma</button></div>
+ <h2 id="productsTitle">Kayayyaki</h2><div id="products" class="products"></div>
+ <p class="muted">Kayayyakin misali ne kawai. Admin zai saka ainihin kaya da farashinsu.</p>
+</section>
+<section id="cart" class="hidden"><h2>Kwandon sayayya</h2><div class="panel" id="cartItems"></div><button class="btn orange" onclick="show('checkout')">Ci gaba zuwa oda</button></section>
+<section id="checkout" class="hidden">
+ <h2>Cika bayanan oda</h2>
+ <div class="notice"><b>Yadda biyan kuɗi yake:</b> Za a tabbatar da kuɗin delivery bayan an karɓi odarka. Za ka biya kuɗin delivery kafin a aika kaya. Kuɗin kayan za ka biya idan sun iso wurinka. Kada ka tura kuɗi zuwa asusun da ba a tabbatar maka da shi ta Kasuwata ba.</div>
+ <div class="panel">
+ <div class="row"><div><label>Sunanka *</label><input id="customer" placeholder="Cikakken suna"></div><div><label>Lambar waya *</label><input id="phone" type="tel" placeholder="080..."></div></div>
+ <div class="row"><div><label>Jiha *</label><select id="state"><option value="">Zaɓi jiha</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select></div><div><label>Birni / Ƙaramar hukuma *</label><input id="city" placeholder="Birni ko LGA"></div></div>
+ <label>Cikakken adireshin karɓar kaya *</label><textarea id="address" placeholder="Lamba, titi, unguwa da wurin da za a same ka"></textarea>
+ <label>Ƙarin bayani (ba dole ba)</label><textarea id="note" placeholder="Misali: kusa da..."></textarea>
+ <h3>Abubuwan da ka zaɓa</h3><div id="checkoutSummary"></div>
+ <button class="btn orange" style="width:100%;margin-top:14px" onclick="placeOrder()">Aika oda ta WhatsApp</button>
+ <p class="muted">Aika odarka ba yana nufin an biya ba. Kasuwata zai tuntube ka don tabbatar da kuɗin delivery da bayanan biyan kuɗi.</p>
+ </div>
+</section>
+<section id="admin" class="hidden">
+ <h2>Admin — Sarrafa kaya</h2>
+ <div class="notice"><b>Gwaji ne kawai:</b> wannan shafin GitHub Pages ba shi da amintaccen admin login ko database. Kayayyakin da ka saka a wannan wayar kawai za su bayyana a wannan browser. Kada ka saka bayanan sirri ko na banki a nan. Za mu haɗa backend mai tsaro kafin amfani da shi a kasuwanci.</div>
+ <div class="panel"><h3>Ƙara sabon kaya (gwaji)</h3>
+ <label>Sunan kaya</label><input id="pname" placeholder="Misali: Samsung A15">
+ <div class="row"><div><label>Farashi (₦)</label><input id="pprice" type="number" min="1" placeholder="50000"></div><div><label>Rukuni</label><select id="pcat"><option>Wayoyi</option><option>K kwamfuta</option><option>Fashion</option><option>Gida</option><option>Kwalliya</option><option>Takalma</option><option>Sauran kaya</option></select></div></div>
+ <label>Hoton kaya (URL, idan akwai)</label><input id="pimage" placeholder="https://...">
+ <button class="btn orange" style="margin-top:12px" onclick="addProduct()">Ƙara kaya</button></div>
+ <div class="panel"><h3>Kayayyakin da ke shago</h3><div id="adminProducts"></div></div>
+</section>
+</main>
+<footer>© Kasuwata — Shagonka na online a Najeriya<br>WhatsApp: +234 904 263 8854</footer>
+<script>
+const WA='2349042638854';
+let products=[
+ {id:1,name:'Misalin waya',price:85000,cat:'Wayoyi',image:''},
+ {id:2,name:'Misalin takalma',price:18000,cat:'Takalma',image:''},
+ {id:3,name:'Misalin riga',price:12000,cat:'Fashion',image:''},
+ {id:4,name:'Misalin kayan gida',price:25000,cat:'Gida',image:''}
+];
+let cart={},category='Duka';
+const naira=n=>'₦'+Number(n).toLocaleString('en-NG');
+function show(id){['shop','cart','checkout','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='cart')renderCart();if(id==='checkout')renderSummary();if(id==='admin')renderAdmin();window.scrollTo(0,0)}
+function setCategory(c){category=c;renderProducts()}
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(category==='Duka'||p.cat===category)&&p.name.toLowerCase().includes(q));document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${escapeHtml(p.image)}" alt="">`:'🛍️'}</div><div class="product-info"><h3>${escapeHtml(p.name)}</h3><div class="price">${naira(p.price)}</div><button onclick="addToCart(${p.id})">Saka a kwando</button></div></article>`).join(''):'<p class="muted">Ba a sami kaya ba.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCount();alert('An saka kaya a kwando.')}
+function updateCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){let items=Object.entries(cart).filter(([id,q])=>q>0);let el=document.getElementById('cartItems');if(!items.length){el.innerHTML='Kwandonka babu kaya tukuna.';return}let total=0;el.innerHTML=items.map(([id,q])=>{let p=products.find(x=>x.id==id);if(!p)return '';total+=p.price*q;return `<div class="line"><div><b>${escapeHtml(p.name)}</b><br><span class="muted">${naira(p.price)} × ${q}</span></div><div><b>${naira(p.price*q)}</b><br><button onclick="changeQty(${id},-1)">−</button> <button onclick="changeQty(${id},1)">+</button> <button onclick="changeQty(${id},0)">Cire</button></div></div>`}).join('')+`<p class="total">Jimilla: ${naira(total)}</p>`}
+function changeQty(id,n){if(n===0)delete cart[id];else cart[id]=Math.max(0,(cart[id]||0)+n);if(!cart[id])delete cart[id];updateCount();renderCart()}
+function cartTotal(){return Object.entries(cart).reduce((s,[id,q])=>{let p=products.find(x=>x.id==id);return s+(p?p.price*q:0)},0)}
+function renderSummary(){let items=Object.entries(cart).filter(([id,q])=>q>0);document.getElementById('checkoutSummary').innerHTML=items.length?items.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="line"><span>${escapeHtml(p.name)} × ${q}</span><b>${naira(p.price*q)}</b></div>`}).join('')+`<p class="total">Jimillar kayan: ${naira(cartTotal())}</p><p class="muted">Kuɗin delivery: za a tabbatar bayan karɓar oda.</p>`:'Kwandonka babu kaya. Koma shago ka zaɓi kaya.'}
+function placeOrder(){if(!Object.keys(cart).length){alert('Da farko saka kaya a kwando.');show('shop');return}let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),state=document.getElementById('state').value,city=document.getElementById('city').value.trim(),address=document.getElementById('address').value.trim(),note=document.getElementById('note').value.trim();if(!name||!phone||!state||!city||!address){alert('Da fatan cika dukkan wuraren da aka sa alamar *.');return}let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `- ${p.name} × ${q} = ${naira(p.price*q)}`}).join('\n');let msg=`SABON ODA - KASUWATA\n\nSuna: ${name}\nWaya: ${phone}\nJiha: ${state}\nBirni/LGA: ${city}\nAdireshi: ${address}\nƘarin bayani: ${note||'Babu'}\n\nKAYAYYAKI:\n${lines}\n\nJimillar kayan: ${naira(cartTotal())}\nKuɗin delivery: A tabbatar da shi kafin a biya.\n\nNa fahimci cewa zan biya delivery kafin a aika kaya, sannan in biya kuɗin kayan idan sun iso.`;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')}
+function addProduct(){let name=document.getElementById('pname').value.trim(),price=Number(document.getElementById('pprice').value),cat=document.getElementById('pcat').value,image=document.getElementById('pimage').value.trim();if(!name||price<=0){alert('Shigar da sunan kaya da farashi mai kyau.');return}products.push({id:Date.now(),name,price,cat,image});renderProducts();renderAdmin();document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pimage').value='';alert('An ƙara kaya a wannan browser na gwaji.')}
+function renderAdmin(){document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="line"><span>${escapeHtml(p.name)} — ${naira(p.price)}</span><button onclick="deleteProduct(${p.id})">Cire</button></div>`).join('')}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);delete cart[id];updateCount();renderProducts();renderAdmin()}
+renderProducts();updateCount();
+</script>
 </body>
 </html>
