@@ -24,7 +24,7 @@ h2{font-size:20px;margin:22px 0 12px}.categories{display:flex;gap:9px;overflow:a
 <body>
 <header>
  <div class="top"><div><div class="logo">🛍️ Kasuwata</div><div class="tag">Shop Smart. Shop Easy. — Across Nigeria / Duk faɗin Najeriya</div></div><div><strong>🇳🇬 Najeriya</strong></div></div>
- <div class="search"><input id="search" placeholder="Search products / Nemi kaya..." oninput="renderProducts()"><button onclick="renderProducts()">Search / Nema</button></div>
+ <div class="search"><input id="search" placeholder="Search / Nema..." oninput="renderProducts()"><button onclick="renderProducts()">Search / Nema</button></div>
 </header>
 <nav>
  <button onclick="show('shop')">Shop / Shago</button><button onclick="show('cart')">Cart / Kwando 🛒 (<span id="cartCount">0</span>)</button><button onclick="show('checkout')">Checkout / Yi oda</button><button onclick="show('admin')">Admin / Mai kula</button>
@@ -32,7 +32,7 @@ h2{font-size:20px;margin:22px 0 12px}.categories{display:flex;gap:9px;overflow:a
 <main>
 <section id="shop">
  <div class="hero"><h1>Welcome to Kasuwata! / Barka da zuwa Kasuwata!</h1><p>Choose what you like from our store. We deliver across Nigeria. / Zaɓi kayan da kake so. Muna kai kaya duk faɗin Najeriya.</p><button class="btn orange" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">Shop Now / Duba kaya</button></div>
- <h2>Categories / Category / Rukunin kaya</h2>
+ <h2>Categories / Rukunin kaya</h2>
  <div class="categories"><button class="cat" onclick="setCategory('Duka')">All / Duka</button><button class="cat" onclick="setCategory('Wayoyi')">📱 Wayoyi</button><button class="cat" onclick="setCategory('Kwamfuta')">💻 Kwamfuta</button><button class="cat" onclick="setCategory('Fashion')">👗 Fashion</button><button class="cat" onclick="setCategory('Gida')">🏠 Kayan gida</button><button class="cat" onclick="setCategory('Kwalliya')">💄 Kwalliya</button><button class="cat" onclick="setCategory('Takalma')">👟 Takalma</button></div>
  <h2 id="productsTitle">Products / Kayayyaki</h2><div id="products" class="products"></div>
  <p class="muted">Sample products only. Admin will add real products and prices. / Kayayyakin misali ne; admin zai saka ainihin kaya da farashinsu.</p>
