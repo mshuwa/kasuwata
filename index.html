@@ -88,6 +88,7 @@ function addProduct(){let name=document.getElementById('pname').value.trim(),pri
 function renderAdmin(){document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="line"><span>${escapeHtml(p.name)} — ${naira(p.price)}</span><button onclick="deleteProduct(${p.id})">Cire</button></div>`).join('')}
 function deleteProduct(id){products=products.filter(p=>p.id!==id);delete cart[id];updateCount();renderProducts();renderAdmin()}
 renderProducts();updateCount();
+const API_URL = "https://kasuwata-api-production.up.railway.app";
 </script>
 </body>
 </html>
